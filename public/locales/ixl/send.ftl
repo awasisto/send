@@ -1,3 +1,4 @@
+# Send is a brand name and should not be localized.
 title = Send
 importingFile = Eq'otzan
 encryptingFile = La muj isik'lele
@@ -34,6 +35,7 @@ expiresMinutes = { $minutes }m
 
 ## Send version 2 strings
 
+# Send, Send, Firefox, Mozilla are proper names and should not be localized
 -send-brand = Send
 -send-short-brand = Aq'b'en
 -firefox = Firefox

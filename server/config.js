@@ -173,12 +173,6 @@ const conf = convict({
     default: 'Send',
     env: 'CUSTOM_TITLE'
   },
-  custom_description: {
-    format: String,
-    default:
-      'Encrypt and send files with a link that automatically expires to ensure your important documents don’t stay online forever.',
-    env: 'CUSTOM_DESCRIPTION'
-  },
   detect_base_url: {
     format: Boolean,
     default: false,
@@ -233,36 +227,6 @@ const conf = convict({
     format: String,
     default: '',
     env: 'IP_DB'
-  },
-  footer_donate_url: {
-    format: String,
-    default: '',
-    env: 'SEND_FOOTER_DONATE_URL'
-  },
-  footer_cli_url: {
-    format: String,
-    default: 'https://github.com/timvisee/ffsend',
-    env: 'SEND_FOOTER_CLI_URL'
-  },
-  footer_dmca_url: {
-    format: String,
-    default: '',
-    env: 'SEND_FOOTER_DMCA_URL'
-  },
-  footer_source_url: {
-    format: String,
-    default: 'https://github.com/timvisee/send',
-    env: 'SEND_FOOTER_SOURCE_URL'
-  },
-  custom_footer_text: {
-    format: String,
-    default: '',
-    env: 'CUSTOM_FOOTER_TEXT'
-  },
-  custom_footer_url: {
-    format: String,
-    default: '',
-    env: 'CUSTOM_FOOTER_URL'
   },
   main_notice_html: {
     format: String,
@@ -339,16 +303,6 @@ const conf = convict({
       format: String,
       default: '',
       env: 'UI_CUSTOM_ASSETS_SAFARI_PINNED_TAB'
-    },
-    facebook: {
-      format: String,
-      default: '',
-      env: 'UI_CUSTOM_ASSETS_FACEBOOK'
-    },
-    twitter: {
-      format: String,
-      default: '',
-      env: 'UI_CUSTOM_ASSETS_TWITTER'
     },
     wordmark: {
       format: String,

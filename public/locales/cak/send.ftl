@@ -1,3 +1,4 @@
+# Send is a brand name and should not be localized.
 title = Send
 importingFile = Tajin nijik…
 encryptingFile = Tajin newäx rusik'ixik…
@@ -46,6 +47,7 @@ passwordSetError = Man tikirel ta ninuk' re ewan tzij re'
 
 ## Send version 2 strings
 
+# Send, Send, Firefox, Mozilla are proper names and should not be localized
 -send-brand = Send
 -send-short-brand = Titaq
 -firefox = Firefox

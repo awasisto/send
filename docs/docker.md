@@ -33,14 +33,13 @@ Config options expecting array values (e.g. `EXPIRE_TIMES_SECONDS`, `DOWNLOAD_CO
 | `DETECT_BASE_URL` | Autodetect the base URL using browser if `BASE_URL` is unset (defaults to `false`)
 | `PORT`           | Port the server will listen on (defaults to `1443`)
 | `NODE_ENV`       | Run in `development` mode (unsafe) or `production` mode (the default)
-| `SEND_FOOTER_DMCA_URL` | A URL to a contact page for DMCA requests (empty / not shown by default)
 | `SENTRY_CLIENT`, `SENTRY_DSN`  | Sentry Client ID and DSN for error tracking (optional, disabled by default)
 
 *Note: more options can be found here: https://github.com/timvisee/send/blob/master/server/config.js*
 
 #### Upload and Download Limits
 
-Configure the limits for uploads and downloads. Long expiration times are risky on public servers as people may use you as free hosting for copyrighted content or malware (which is why Mozilla shut down their `send` service). It's advised to only expose your service on a LAN/intranet, password protect it with a proxy/gateway, or make sure to set `SEND_FOOTER_DMCA_URL` above so you can respond to takedown requests.
+Configure the limits for uploads and downloads. Long expiration times are risky on public servers as people may use you as free hosting for copyrighted content or malware (which is why Mozilla shut down their `send` service). It's advised to only expose your service on a LAN/intranet, or password protect it with a proxy/gateway.
 
 | Name    | Description |
 |------------------|-------------|
@@ -94,14 +93,8 @@ See the table below for the variables and their default values.
 | UI_CUSTOM_ASSETS_FAVICON_32PX | | A custom favicon (32x32px) |
 | UI_CUSTOM_ASSETS_ICON | | A custom icon (Logo on the top-left of the UI) |
 | UI_CUSTOM_ASSETS_SAFARI_PINNED_TAB | | A custom icon for Safari |
-| UI_CUSTOM_ASSETS_FACEBOOK | | A custom header image for Facebook |
-| UI_CUSTOM_ASSETS_TWITTER | | A custom header image for Twitter |
 | UI_CUSTOM_ASSETS_WORDMARK | | A custom wordmark (Text next to the logo) |
 | UI_CUSTOM_CSS | | Allows you to define a custom CSS file for custom styling |
-| CUSTOM_FOOTER_TEXT | | Allows you to define a custom footer |
-| CUSTOM_FOOTER_URL | | Allows you to define a custom URL in your footer |
-
-Side note: If you define a custom URL and a custom footer, only the footer text will display, but will be hyperlinked to the URL.
 
 ## Examples
 
@@ -134,7 +127,6 @@ $ docker run --net=timviseesend -v $PWD/uploads:/uploads -p 1443:1443 \
     -e 'BASE_URL=http://localhost:1443' \
     -e 'MAX_FILE_SIZE=5368709120' \
     -e 'MAX_EXPIRE_SECONDS=2592000' \
-    -e 'SEND_FOOTER_DMCA_URL=https://example.com/dmca-contact-info' \
     registry.gitlab.com/timvisee/send:latest
 ```
 Then open http://localhost:1443 to view the UI. (change the `localhost` to your IP or hostname above to serve the UI to others)

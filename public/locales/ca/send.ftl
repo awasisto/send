@@ -1,3 +1,4 @@
+# Send is a brand name and should not be localized.
 title = Send
 importingFile = S'està important…
 encryptingFile = S'està xifrant…
@@ -46,6 +47,7 @@ passwordSetError = No s'ha pogut definir la contrasenya
 
 ## Send version 2 strings
 
+# Send, Send, Firefox, Mozilla are proper names and should not be localized
 -send-brand = Send
 -send-short-brand = Send
 -firefox = Firefox

@@ -1,3 +1,4 @@
+# Send is a brand name and should not be localized.
 title = Send
 siteSubtitle = experimen web
 uploadPageHeader = Peribadi, Perkongsian Fail Dienkrip
@@ -51,6 +52,7 @@ unlockInputLabel = Masukkan Kata Laluan
 unlockInputPlaceholder = Kata laluan
 unlockButtonLabel = Buka
 downloadFileTitle = Muat turun Fail Enkripsi
+# Send is a brand name and should not be localized.
 downloadMessage = Rakan anda menghantar satu fail kepada anda menggunakan Send, satu perkhidmatan yang membolehkan anda berkongsi fail dengan pautan yang selamat, peribadi dan dienkrip, yang secara automatik akan luput bagi memastikan fail anda tidak terus berada dalam talian selama-lamanya.
 # Text and title used on the download link/button (indicates an action).
 downloadButtonLabel = Muat turun
@@ -58,6 +60,7 @@ downloadNotification = Muat turun anda sudah siap.
 downloadFinish = Muat turun Selesai
 # This message is displayed when uploading or downloading a file, e.g. "(1,3 MB of 10 MB)".
 fileSizeProgress = ({ $partialSize } daripada { $totalSize })
+# Send is a brand name and should not be localized.
 sendYourFilesLink = Cuba Send
 downloadingPageProgress = Memuat turun { $filename } ({ $size })
 downloadingPageMessage = Sila biarkan tab ini terbuka semasa kami mengambil fail anda dan menghuraikannya.
@@ -69,6 +72,7 @@ fileTooBig = Fail terlalu besar untuk dimuat naik. Perlu kurang daripada { $size
 linkExpiredAlt = Pautan sudah luput
 expiredPageHeader = Pautan ini sudah luput atau pun tidak pernah wujud!
 notSupportedHeader = Pelayar anda tidak disokong.
+# Send is a brand name and should not be localized.
 notSupportedDetail = Malangnya, pelayar ini tidak menyokong teknologi web yang melaksanakan Send. Anda perlu cuba pelayar lain. Kami syorkan Firefox!
 notSupportedLink = Kenapa pelayar saya tidak disokong?
 notSupportedOutdatedDetail = Malangnya versi Firefox ini tidak menyokong teknologi web yang menguasakan Send. Anda perlu mengemaskini pelayar anda.

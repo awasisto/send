@@ -1,3 +1,4 @@
+# Send is a brand name and should not be localized.
 title = Zipu
 importingFile = Mbubata…
 encryptingFile = ezoro ezo...
@@ -46,6 +47,7 @@ passwordSetError = Enweghị ike ịtọ paswọọdụ a
 
 ## Send version 2 strings
 
+# Send, Send, Firefox, Mozilla are proper names and should not be localized
 -send-brand = Zipu
 -send-short-brand = Zipu, Ziga
 -firefox = Firefox

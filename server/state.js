@@ -8,10 +8,14 @@ const path = require('path');
 
 module.exports = async function(req) {
   const locale = (() => {
-    if (config.custom_locale != '' && fs.existsSync(path.join(__dirname,'../public/locales',config.custom_locale))) {
-        return config.custom_locale;
-    }
-    else {
+    if (
+      config.custom_locale != '' &&
+      fs.existsSync(
+        path.join(__dirname, '../public/locales', config.custom_locale)
+      )
+    ) {
+      return config.custom_locale;
+    } else {
       return req.language || 'en-US';
     }
   })();
@@ -41,8 +45,6 @@ module.exports = async function(req) {
     favicon_32px: assets.get('favicon-32x32.png'),
     icon: assets.get('icon.svg'),
     safari_pinned_tab: assets.get('safari-pinned-tab.svg'),
-    facebook: baseUrl + '/' + assets.get('send-fb.jpg'),
-    twitter: baseUrl + '/' + assets.get('send-twitter.jpg'),
     wordmark: assets.get('wordmark.svg') + '#logo',
     custom_css: ''
   };
@@ -58,7 +60,6 @@ module.exports = async function(req) {
     capabilities: { account: false },
     translate: getTranslator(locale),
     title: config.custom_title,
-    description: config.custom_description,
     baseUrl,
     ui: {
       colors: {

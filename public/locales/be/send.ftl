@@ -1,3 +1,4 @@
+# Send is a brand name and should not be localized.
 title = Send
 importingFile = Імпартаванне...
 encryptingFile = Зашыфроўка...
@@ -48,6 +49,7 @@ passwordSetError = Гэты пароль немагчыма паставіць
 
 ## Send version 2 strings
 
+# Send, Send, Firefox, Mozilla are proper names and should not be localized
 -send-brand = Send
 -send-short-brand = Send
 -firefox = Firefox

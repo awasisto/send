@@ -1,3 +1,4 @@
+# Send is a brand name and should not be localized.
 title = Send
 importingFile = Importing…
 encryptingFile = Encrypting…
@@ -41,6 +42,7 @@ passwordSetError = Hindi maitakda ang password na ito
 
 ## Send version 2 strings
 
+# Send, Send, Firefox, Mozilla are proper names and should not be localized
 -send-brand = Send
 -send-short-brand = I-send
 -firefox = Firefox

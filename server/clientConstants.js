@@ -9,12 +9,6 @@ module.exports = {
     MAX_ARCHIVES_PER_USER: config.max_archives_per_user
   },
   WEB_UI: {
-    FOOTER_DONATE_URL: config.footer_donate_url,
-    FOOTER_CLI_URL: config.footer_cli_url,
-    FOOTER_DMCA_URL: config.footer_dmca_url,
-    FOOTER_SOURCE_URL: config.footer_source_url,
-    CUSTOM_FOOTER_TEXT: config.custom_footer_text,
-    CUSTOM_FOOTER_URL: config.custom_footer_url,
     MAIN_NOTICE_HTML: config.main_notice_html,
     UPLOAD_AREA_NOTICE_HTML: config.upload_area_notice_html,
     UPLOADS_LIST_NOTICE_HTML: config.uploads_list_notice_html,

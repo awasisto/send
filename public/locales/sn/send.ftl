@@ -1,3 +1,4 @@
+# Send is a brand name and should not be localized.
 title = Send
 importingFile = Kutora faira
 encryptingFile = Kuinikiriputa

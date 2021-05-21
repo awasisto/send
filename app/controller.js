@@ -4,8 +4,6 @@ import copyDialog from './ui/copyDialog';
 import faviconProgressbar from './ui/faviconProgressbar';
 import okDialog from './ui/okDialog';
 import shareDialog from './ui/shareDialog';
-import signupDialog from './ui/signupDialog';
-import surveyDialog from './ui/surveyDialog';
 import { bytes, locale } from './utils';
 import { copyToClipboard, delay, openLinksInNewTab, percent } from './utils';
 
@@ -98,19 +96,6 @@ export default function(state, emitter) {
         })
       );
     }
-    render();
-  });
-
-  emitter.on('signup-cta', source => {
-    const query = state.query;
-    state.user.startAuthFlow(source, {
-      campaign: query.utm_campaign,
-      content: query.utm_content,
-      medium: query.utm_medium,
-      source: query.utm_source,
-      term: query.utm_term
-    });
-    state.modal = signupDialog();
     render();
   });
 
@@ -281,7 +266,7 @@ export default function(state, emitter) {
       !state.user.surveyed
     ) {
       state.user.surveyed = true;
-      state.modal = surveyDialog();
+      // state.modal = surveyDialog();
     } else {
       state.modal = null;
     }

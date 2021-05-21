@@ -1,3 +1,4 @@
+# Send is a brand name and should not be localized.
 title = Send
 importingFile = Probíhá import…
 encryptingFile = Probíhá šifrování…
@@ -48,6 +49,7 @@ passwordSetError = Toto heslo nemohlo být nastaveno
 
 ## Send version 2 strings
 
+# Send, Send, Firefox, Mozilla are proper names and should not be localized
 -send-brand =
     { $case ->
        *[nom] Send
