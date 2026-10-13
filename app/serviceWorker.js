@@ -4,6 +4,7 @@ import Keychain from './keychain';
 import { downloadStream } from './api';
 import { transformStream } from './streams';
 import Zip from './zip';
+import { basePath } from './utils';
 import contentDisposition from 'content-disposition';
 
 let noSave = false;
@@ -77,7 +78,7 @@ async function decryptStream(id) {
     return new Response(null, {
       status: 302,
       headers: {
-        Location: `/download/${id}/#${file.key}`
+        Location: `${basePath()}/download/${id}/#${file.key}`
       }
     });
   }

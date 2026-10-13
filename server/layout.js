@@ -19,7 +19,7 @@ module.exports = function(state, body = '') {
     <html lang="${state.locale}">
       <head>
         <title>${state.title}</title>
-        <base href="/" />
+        <base href="${state.basePath}/" />
         <meta name="robots" content="${state.robots},noarchive" />
         <meta name="google" content="nositelinkssearchbox" />
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -28,8 +28,8 @@ module.exports = function(state, body = '') {
         <meta name="theme-color" content="#220033" />
         <meta name="msapplication-TileColor" content="#220033" />
 
-        <link rel="manifest" href="/app.webmanifest" />
-        <link rel="stylesheet" type="text/css" href="/inter.css" />
+        <link rel="manifest" href="app.webmanifest" />
+        <link rel="stylesheet" type="text/css" href="inter.css" />
         <style nonce=${state.cspNonce}>
           :root {
             --color-primary: ${state.ui.colors.primary};

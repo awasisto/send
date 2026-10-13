@@ -19,7 +19,7 @@ module.exports = async function(req, res) {
         sizes: '512x512'
       }
     ],
-    start_url: '/',
+    start_url: './',
     display: 'standalone',
     orientation: 'portrait',
     theme_color: '#220033',

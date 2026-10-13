@@ -276,6 +276,12 @@ function setTranslate(t) {
   translate = t;
 }
 
+function basePath() {
+  const base =
+    typeof document === 'undefined' ? self.location.href : document.baseURI;
+  return new URL('.', base).pathname.replace(/\/$/, '');
+}
+
 module.exports = {
   locale,
   fadeOut,
@@ -297,5 +303,6 @@ module.exports = {
   timeLeft,
   platform,
   encryptedSize,
-  setTranslate
+  setTranslate,
+  basePath
 };

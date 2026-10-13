@@ -1,4 +1,4 @@
-import { arrayToB64, b64ToArray, delay } from './utils';
+import { arrayToB64, b64ToArray, basePath, delay } from './utils';
 import { ECE_RECORD_SIZE } from './ece';
 
 let fileProtocolWssUrl = null;
@@ -29,9 +29,9 @@ export function getFileProtocolWssUrl() {
   return fileProtocolWssUrl;
 }
 
-let apiUrlPrefix = '';
+let apiUrlPrefix = null;
 export function getApiUrl(path) {
-  return apiUrlPrefix + path;
+  return (apiUrlPrefix === null ? basePath() : apiUrlPrefix) + path;
 }
 
 export function setApiUrlPrefix(prefix) {
@@ -202,7 +202,7 @@ async function upload(
   const endpoint =
     window.location.protocol === 'file:'
       ? fileProtocolWssUrl
-      : `${protocol}//${host}${port ? ':' : ''}${port}/api/ws`;
+      : `${protocol}//${host}${port ? ':' : ''}${port}${basePath()}/api/ws`;
 
   const ws = await asyncInitWebSocket(endpoint);
 

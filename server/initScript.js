@@ -32,14 +32,14 @@ module.exports = function(state) {
   var isIE = /trident\\\/7\.|msie/i.test(navigator.userAgent);
   var isUnsupportedPage = /\\\/unsupported/.test(location.pathname);
   if (isIE && !isUnsupportedPage) {
-    window.location.assign('/unsupported/ie');
+    window.location.assign('unsupported/ie');
   }
   if (
     // Firefox < 50
     /firefox/i.test(navigator.userAgent) &&
     parseInt(navigator.userAgent.match(/firefox\\/*([^\\n\\r]*)\./i)[1], 10) < 50
   ) {
-    window.location.assign('/unsupported/outdated');
+    window.location.assign('unsupported/outdated');
   }
 
   var LIMITS = ${JSON.stringify(clientConstants.LIMITS)};

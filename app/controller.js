@@ -51,7 +51,7 @@ export default function(state, emitter) {
 
   emitter.on('logout', async () => {
     await state.user.logout();
-    emitter.emit('pushState', '/');
+    emitter.emit('pushState', './');
   });
 
   emitter.on('removeUpload', file => {
@@ -103,9 +103,9 @@ export default function(state, emitter) {
     try {
       await state.user.finishLogin(code, oauthState);
       await state.user.syncFileList();
-      emitter.emit('replaceState', '/');
+      emitter.emit('replaceState', './');
     } catch (e) {
-      emitter.emit('replaceState', '/error');
+      emitter.emit('replaceState', 'error');
       setTimeout(render);
     }
   });
@@ -156,7 +156,7 @@ export default function(state, emitter) {
         if (refreshed) {
           return emitter.emit('upload');
         }
-        emitter.emit('pushState', '/error');
+        emitter.emit('pushState', 'error');
       } else {
         // eslint-disable-next-line no-console
         console.error(err);
@@ -165,7 +165,7 @@ export default function(state, emitter) {
           scope.setExtra('size', err.size);
           state.sentry.captureException(err);
         });
-        emitter.emit('pushState', '/error');
+        emitter.emit('pushState', 'error');
       }
     } finally {
       openLinksInNewTab(links, false);
@@ -209,7 +209,7 @@ export default function(state, emitter) {
         }
       } else {
         console.error(e);
-        return emitter.emit('pushState', '/error');
+        return emitter.emit('pushState', 'error');
       }
     }
 
@@ -237,8 +237,8 @@ export default function(state, emitter) {
       } else {
         // eslint-disable-next-line no-console
         state.transfer = null;
-        const location = err.message === '404' ? '/404' : '/error';
-        if (location === '/error') {
+        const location = err.message === '404' ? '404' : 'error';
+        if (location === 'error') {
           state.sentry.withScope(scope => {
             scope.setExtra('duration', err.duration);
             scope.setExtra('size', err.size);

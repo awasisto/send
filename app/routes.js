@@ -13,7 +13,7 @@ module.exports = function(app = choo({ hash: true })) {
     emit('authenticate', state.query.code, state.query.state);
   });
   app.route('/login', function(state, emit) {
-    emit('replaceState', '/');
+    emit('replaceState', './');
     setTimeout(() => emit('render'));
   });
   app.route('*', body(require('./ui/notFound')));

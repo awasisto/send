@@ -155,11 +155,10 @@ export default class FileReceiver extends Nanobus {
           throw new Error(res.status);
         }
       } else {
-        const downloadPath = `/api/download/${this.fileInfo.id}`;
-        let downloadUrl = getApiUrl(downloadPath);
-        if (downloadUrl === downloadPath) {
-          downloadUrl = `${location.protocol}//${location.host}${downloadPath}`;
-        }
+        const downloadUrl = new URL(
+          getApiUrl(`/api/download/${this.fileInfo.id}`),
+          location.href
+        ).href;
         const a = document.createElement('a');
         a.href = downloadUrl;
         document.body.appendChild(a);

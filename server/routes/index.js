@@ -15,6 +15,17 @@ const ID_REGEX = '([0-9a-fA-F]{10,16})';
 
 module.exports = function(app) {
   app.set('trust proxy', true);
+  if (config.base_path) {
+    app.use(function(req, res, next) {
+      const base = config.base_path;
+      if (req.url === base || req.url.startsWith(`${base}/`)) {
+        req.url = req.url.slice(base.length) || '/';
+      } else if (req.url.startsWith(`${base}?`)) {
+        req.url = `/${req.url.slice(base.length)}`;
+      }
+      next();
+    });
+  }
   app.use(helmet());
   app.use(
     helmet.hsts({
@@ -37,7 +48,7 @@ module.exports = function(app) {
         connectSrc: [
           "'self'",
           function(req) {
-            const baseUrl = config.deriveBaseUrl(req);
+            const baseUrl = new URL(config.deriveBaseUrl(req)).origin;
             const r = baseUrl.replace(/^http(s?):\/\//, 'ws$1://');
             console.log([baseUrl, r]);
             return r;
@@ -59,7 +70,7 @@ module.exports = function(app) {
         formAction: ["'none'"],
         frameAncestors: ["'none'"],
         objectSrc: ["'none'"],
-        reportUri: '/__cspreport__'
+        reportUri: `${config.base_path}/__cspreport__`
       }
     };
 

@@ -16,7 +16,7 @@ import './main.css';
 import User from './user';
 import { getTranslator } from './locale';
 import Archive from './archive';
-import { setTranslate, locale } from './utils';
+import { setTranslate, locale, basePath } from './utils';
 
 if (navigator.doNotTrack !== '1' && window.SENTRY_CONFIG) {
   Sentry.init(window.SENTRY_CONFIG);
@@ -30,13 +30,13 @@ if (process.env.NODE_ENV === 'production') {
   const capabilities = await getCapabilities();
   if (
     !capabilities.crypto &&
-    window.location.pathname !== '/unsupported/crypto'
+    window.location.pathname !== `${basePath()}/unsupported/crypto`
   ) {
-    return window.location.assign('/unsupported/crypto');
+    return window.location.assign('unsupported/crypto');
   }
   if (capabilities.serviceWorker) {
     try {
-      await navigator.serviceWorker.register('/serviceWorker.js');
+      await navigator.serviceWorker.register('serviceWorker.js');
       await navigator.serviceWorker.ready;
     } catch (e) {
       // continue but disable streaming downloads
@@ -64,6 +64,11 @@ if (process.env.NODE_ENV === 'production') {
   };
 
   const app = routes(choo({ hash: true }));
+  // Match routes without the base path the app is served under
+  const base = basePath();
+  const matchRoute = app.router.match.bind(app.router);
+  app.router.match = route =>
+    matchRoute(route.startsWith(base) ? route.slice(base.length) : route);
   // eslint-disable-next-line require-atomic-updates
   window.app = app;
   app.use(experiments);

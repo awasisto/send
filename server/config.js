@@ -322,16 +322,19 @@ conf.validate({ allowed: 'strict' });
 
 const props = conf.getProperties();
 
+const base_path = new URL(props.base_url).pathname.replace(/\/+$/, '');
+
 const deriveBaseUrl = req => {
   if (!props.detect_base_url) {
-    return props.base_url;
+    return props.base_url.replace(/\/+$/, '');
   }
 
   const protocol = req.secure ? 'https://' : 'http://';
-  return `${protocol}${req.headers.host}`;
+  return `${protocol}${req.headers.host}${base_path}`;
 };
 
 module.exports = {
   ...props,
+  base_path,
   deriveBaseUrl
 };

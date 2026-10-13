@@ -61,6 +61,7 @@ module.exports = async function(req) {
     translate: getTranslator(locale),
     title: config.custom_title,
     baseUrl,
+    basePath: config.base_path,
     ui: {
       colors: {
         primary: config.ui_color_primary,
