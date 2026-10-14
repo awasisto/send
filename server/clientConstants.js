@@ -14,6 +14,7 @@ module.exports = {
     UPLOADS_LIST_NOTICE_HTML: config.uploads_list_notice_html,
     DOWNLOAD_NOTICE_HTML: config.download_notice_html,
     SHOW_THUNDERBIRD_SPONSOR: config.show_thunderbird_sponsor,
+    REQUIRE_PASSWORD: config.require_password,
     COLORS: {
       PRIMARY: config.ui_color_primary,
       ACCENT: config.ui_color_accent

@@ -86,7 +86,7 @@ body {
   @apply bg-primary;
   @apply border-primary;
 
-  background-image: url('../assets/lock.svg');
+  background-image: url('../assets/check.svg');
   background-position: center;
   background-size: 1.25rem;
   background-repeat: no-repeat;
@@ -96,15 +96,16 @@ body {
   cursor: auto;
 }
 
-.checkbox > input:disabled + label::before {
-  @apply bg-primary;
-  @apply border-primary;
+.checkbox > input:disabled + label::before,
+.checkbox > input:disabled + label:hover::before {
+  @apply bg-grey-20;
+  @apply border-grey-30;
+}
 
-  background-image: url('../assets/lock.svg');
-  background-position: center;
-  background-size: 1.25rem;
-  background-repeat: no-repeat;
-  cursor: auto;
+.checkbox > input:disabled:checked + label::before,
+.checkbox > input:disabled:checked + label:hover::before {
+  @apply bg-grey-40;
+  @apply border-grey-40;
 }
 
 details {

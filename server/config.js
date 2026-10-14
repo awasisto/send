@@ -87,6 +87,11 @@ const conf = convict({
     default: 16,
     env: 'MAX_ARCHIVES_PER_USER'
   },
+  require_password: {
+    format: Boolean,
+    default: false,
+    env: 'REQUIRE_PASSWORD'
+  },
   redis_host: {
     format: String,
     default: 'localhost',

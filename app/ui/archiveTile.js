@@ -27,6 +27,8 @@ function expiryInfo(translate, archive) {
 
 function password(state) {
   const MAX_LENGTH = 4096;
+  const required = state.WEB_UI.REQUIRE_PASSWORD;
+  const showInput = required || state.archive.password;
 
   return html`
     <div class="mb-2 px-1">
@@ -40,7 +42,8 @@ function password(state) {
         <input
           id="add-password"
           type="checkbox"
-          ${state.archive.password ? 'checked' : ''}
+          ${showInput ? 'checked' : ''}
+          ${required ? 'disabled' : ''}
           autocomplete="off"
           onchange="${togglePasswordInput}"
         />
@@ -51,7 +54,7 @@ function password(state) {
       <div class="relative inline-block my-1">
         <input
           id="password-input"
-          class="${state.archive.password
+          class="${showInput
             ? ''
             : 'invisible'} border-default rounded-default focus:border-primary leading-normal my-1 py-1 px-2 h-8 dark:bg-grey-80"
           autocomplete="off"
@@ -65,9 +68,7 @@ function password(state) {
         <button
           id="password-preview-button"
           type="button"
-          class="${state.archive.password
-            ? ''
-            : 'invisible'} absolute top-0 right-0 w-8 h-8"
+          class="${showInput ? '' : 'invisible'} absolute top-0 right-0 w-8 h-8"
           onclick="${onPasswordPreviewButtonclicked}"
         >
           <img
@@ -104,6 +105,10 @@ function password(state) {
 
   function togglePasswordInput(event) {
     event.stopPropagation();
+    if (required) {
+      event.target.checked = true;
+      return;
+    }
     const checked = event.target.checked;
     const input = document.getElementById('password-input');
     const passwordPreviewButton = document.getElementById(

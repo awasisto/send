@@ -8,6 +8,7 @@ services:
       - "1443:1443"
     environment:
       - REDIS_HOST=redis
+      - REQUIRE_PASSWORD=true
   redis:
     image: redis:alpine
   selenium-firefox:

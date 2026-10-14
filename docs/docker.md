@@ -51,6 +51,7 @@ Configure the limits for uploads and downloads. Long expiration times are risky 
 | `EXPIRE_TIMES_SECONDS` | Expire time options to show in UI dropdown, e.g. `3600,86400,604800,2592000,31536000`
 | `DEFAULT_DOWNLOADS` | Default download limit in UI (defaults to `1`)
 | `DEFAULT_EXPIRE_SECONDS` | Default expire time in UI (defaults to `86400`)
+| `REQUIRE_PASSWORD` | Require every upload to be protected with a password (defaults to `false`)
 
 *Note: more options can be found here: https://github.com/timvisee/send/blob/master/server/config.js*
 
@@ -79,7 +80,7 @@ Redis is used as the metadata database for the backend and is required no matter
 
 ## Branding
 
-To change the look the colors aswell as some graphics can be changed via environment variables.  
+To change the look the colors aswell as some graphics can be changed via environment variables.
 See the table below for the variables and their default values.
 
 | Name | Default | Description |

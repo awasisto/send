@@ -120,6 +120,10 @@ export default function(state, emitter) {
       return render();
     }
     const archive = state.archive;
+    if (state.WEB_UI.REQUIRE_PASSWORD && !archive.password) {
+      state.modal = okDialog(state.translate('passwordRequired'));
+      return render();
+    }
     const sender = new FileSender();
 
     sender.on('progress', updateProgress);
