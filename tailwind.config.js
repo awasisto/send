@@ -18,6 +18,8 @@ const colors = {
   'grey-10': '#f9f9fa',
   white: '#ffffff',
 
+  red: '#d70022',
+
   cloud: 'rgba(255, 255, 255, 0.8)',
   violet: 'hsl(258, 57%, 35%)'
 };

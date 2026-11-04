@@ -38,7 +38,7 @@ function password(state) {
         type="password"
         value="lol"
       />
-      <div class="checkbox inline-block mr-3">
+      <div class="checkbox inline-block align-top pt-3 mr-3">
         <input
           id="add-password"
           type="checkbox"
@@ -51,7 +51,7 @@ function password(state) {
           ${state.translate('addPassword')}
         </label>
       </div>
-      <div class="relative inline-block my-1">
+      <div class="relative inline-block align-top my-1">
         <input
           id="password-input"
           class="${showInput
@@ -78,12 +78,12 @@ function password(state) {
             class="m-auto mt-2"
           />
         </button>
+        <label
+          id="password-msg"
+          for="password-input"
+          class="block text-xs text-grey-70"
+        ></label>
       </div>
-      <label
-        id="password-msg"
-        for="password-input"
-        class="block text-xs text-grey-70"
-      ></label>
     </div>
   `;
 
@@ -133,6 +133,9 @@ function password(state) {
     const password = passwordInput.value;
     const length = password.length;
 
+    pwdmsg.classList.remove('text-red');
+    pwdmsg.classList.add('text-grey-70');
+    passwordInput.classList.remove('border-red');
     if (length === MAX_LENGTH) {
       pwdmsg.textContent = state.translate('maxPasswordLength', {
         length: MAX_LENGTH
@@ -398,8 +401,17 @@ module.exports.wip = function(state, emit) {
   }
 
   function upload(event) {
-    window.scrollTo(0, 0);
     event.preventDefault();
+    if (state.WEB_UI.REQUIRE_PASSWORD && !state.archive.password) {
+      const input = document.getElementById('password-input');
+      const msg = document.getElementById('password-msg');
+      msg.textContent = state.translate('passwordRequired');
+      msg.classList.remove('text-grey-70');
+      msg.classList.add('text-red', 'dark:text-red-40');
+      input.classList.add('border-red', 'dark:border-red-40');
+      return;
+    }
+    window.scrollTo(0, 0);
     event.target.disabled = true;
     if (!state.uploading) {
       emit('upload');
