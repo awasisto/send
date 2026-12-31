@@ -117,6 +117,11 @@ const conf = convict({
     default: '',
     env: 'REDIS_DB'
   },
+  redis_tls: {
+    format: Boolean,
+    default: false,
+    env: 'REDIS_TLS'
+  },
   redis_event_expire: {
     format: Boolean,
     default: false,
@@ -222,6 +227,11 @@ const conf = convict({
     format: String,
     default: '',
     env: 'FXA_CSP_PROFILEIMAGE_URL'
+  },
+  show_delete_confirm: {
+    format: Boolean,
+    default: false,
+    env: 'SHOW_DELETE_CONFIRM'
   },
   survey_url: {
     format: String,
