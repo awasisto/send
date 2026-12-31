@@ -25,6 +25,11 @@ function expiryInfo(translate, archive) {
   );
 }
 
+function isValidPassword(password) {
+  const chars = Array.from(password || '');
+  return chars.length >= 4 && new Set(chars).size > 1;
+}
+
 function password(state) {
   const MAX_LENGTH = 4096;
   const required = state.WEB_UI.REQUIRE_PASSWORD;
@@ -402,7 +407,10 @@ module.exports.wip = function(state, emit) {
 
   function upload(event) {
     event.preventDefault();
-    if (state.WEB_UI.REQUIRE_PASSWORD && !state.archive.password) {
+    if (
+      state.WEB_UI.REQUIRE_PASSWORD &&
+      !isValidPassword(state.archive.password)
+    ) {
       const input = document.getElementById('password-input');
       const msg = document.getElementById('password-msg');
       msg.textContent = state.translate('passwordRequired');

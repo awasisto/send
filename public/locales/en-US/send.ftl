@@ -119,8 +119,8 @@ dragAndDropFiles = Drag and drop files
 # $size is the size of the file, displayed using the fileSize message as format (e.g. "2.5MB")
 orClickWithSize = or click to send up to { $size }
 addPassword = Protect with password
-# Error shown when the user tries to upload without a password but the server requires one
-passwordRequired = Enter a password
+# Error shown when the server requires a password and the entered one is missing, too short, or a single repeated character
+passwordRequired = Enter a strong password
 emailPlaceholder = Enter your email
 # $size is the size of the file, displayed using the fileSize message as format (e.g. "2.5MB")
 signInSizeBump = Sign in to send up to { $size }
